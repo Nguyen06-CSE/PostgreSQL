@@ -1,0 +1,46 @@
+# ========================
+# Python (Backend)
+# ========================
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.env
+*.egg-info/
+dist/
+build/
+
+# ========================
+# Node.js (Frontend)
+# ========================
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ========================
+# Environment & Secrets
+# ========================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ========================
+# Database
+# ========================
+*.sql
+*.dump
+
+# ========================
+# OS & IDE files
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
