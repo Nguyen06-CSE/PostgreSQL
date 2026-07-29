@@ -57,6 +57,19 @@ docker compose up -d
 - **pgAdmin (Web UI)**: `http://localhost:5050`
   - Email: `admin@admin.com` | Password: `adminpassword`
 
+Viết SQL trục tiếp trên terminal bằng CLI của PostgreSQL
+```bash
+docker exec -it postgres_db psql -U postgres -d mydatabase
+```
+```
+# các lệnh tắt trong psql
+\dt : Hiển thị danh sách tất cả các bảng (tables) đang có trong database.
+\d <tên_bảng> : Xem cấu trúc chi tiết của một bảng (ví dụ: \d test_table).
+\l : Hiển thị danh sách tất cả cơ sở dữ liệu.
+\c <tên_db> : Chuyển sang cơ sở dữ liệu khác (ví dụ: \c edumanage).
+\q : Thoát khỏi psql để quay lại Terminal .
+```
+
 Để dừng database:
 ```bash
 docker compose down
