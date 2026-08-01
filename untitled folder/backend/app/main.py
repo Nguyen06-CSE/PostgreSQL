@@ -12,6 +12,9 @@ from app.api.v1.endpoints import departments
 
 app.include_router(departments.router, prefix="/api/v1/endpoints")
 
+from app.api.v1.endpoints import roles
+
+app.include_router(roles.router, prefix="/api/v1/endpoints")
 
 
 # Cấu hình CORS để cho phép Frontend (React + Vite) truy cập API
