@@ -11,3 +11,8 @@ sqlalchemy==2.0.31
 greenlet==3.5.4
 asyncpg==0.29.0
 psycopg2-binary==2.9.9
+
+# Test library
+pytest
+pytest-asyncio
+httpx

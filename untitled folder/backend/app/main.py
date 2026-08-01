@@ -1,11 +1,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+
 app = FastAPI(
     title="FastAPI + PostgreSQL Backend",
     description="API cho ứng dụng của bạn với FastAPI, Swagger UI và PostgreSQL",
     version="1.0.0",
 )
+
+from app.api.v1.endpoints import departments
+
+app.include_router(departments.router, prefix="/api/v1/endpoints")
+
+
 
 # Cấu hình CORS để cho phép Frontend (React + Vite) truy cập API
 origins = [
