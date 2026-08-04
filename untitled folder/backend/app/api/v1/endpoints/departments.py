@@ -33,3 +33,15 @@ async def update_department(dept_id: int, dept_in: DepartmentUpdate, db: AsyncSe
 @router.post("/", response_model=DepartmentOut)
 async def create_department(data: DepartmentCreate, db: AsyncSession = Depends(get_db)):
     return await crud_department.create_department(db, data.code, data.name)
+
+@router.delete("/{dept_id}", status_code=204)
+async def delete_department(dept_id: int, db: AsyncSession = Depends(get_db)):
+    db_dept = await crud_department.get_departments_by_id(db, dept_id)
+    
+    if not db_dept:
+            raise HTTPException(status_code=404, detail=f"department {dept_id} not found")
+    
+    await crud_department.delete_department(db=db, db_dept=db_dept)
+
+    return None
+    

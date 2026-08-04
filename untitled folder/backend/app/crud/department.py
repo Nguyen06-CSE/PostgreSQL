@@ -32,3 +32,8 @@ async def update_department(db: AsyncSession, db_dept: Department, dept_update: 
     await db.refresh(db_dept)
 
     return db_dept
+
+async def delete_department(db: AsyncSession, db_dept: Department) -> None:
+    await db.delete(db_dept)
+    await db.commit()
+    
