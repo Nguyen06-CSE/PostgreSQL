@@ -17,6 +17,11 @@ from app.api.v1.endpoints import roles
 app.include_router(roles.router, prefix="/api/v1/endpoints")
 
 
+from app.api.v1.endpoints import courses
+
+app.include_router(courses.router, prefix="/api/v1/endpoints")
+
+
 # Cấu hình CORS để cho phép Frontend (React + Vite) truy cập API
 origins = [
     "http://localhost:5173",  # Cổng mặc định của Vite

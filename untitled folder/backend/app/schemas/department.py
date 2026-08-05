@@ -13,7 +13,7 @@ class DepartmentUpdate(DepartmentBase):
     code: Optional[str] = None
     name: Optional[str] = None
 
-class DepartmentOut(DepartmentBase):
+class DepartmentOut(DepartmentBase):    
     id: int
 
     model_config = ConfigDict(from_attributes=True)

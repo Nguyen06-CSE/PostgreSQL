@@ -13,6 +13,7 @@ async def get_departments_by_id(db: AsyncSession, dept_id: int) -> Department | 
     result = await db.execute(select(Department).where(Department.id == dept_id))
     return result.scalars().first()
 
+
 async def create_department(db: AsyncSession, code: str, name: str) -> Department:
     dept = Department(code=code, name=name)
     db.add(dept)
@@ -32,3 +33,7 @@ async def update_department(db: AsyncSession, db_dept: Department, dept_update: 
     await db.refresh(db_dept)
 
     return db_dept
+
+async def delete_department(db: AsyncSession, db_dept: Department) -> None:
+    await db.delete(db_dept)
+    await db.commit()
